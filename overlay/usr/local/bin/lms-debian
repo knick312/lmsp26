@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+DEBIAN_ROOT="/compat/debian"
+mount | grep -q "$DEBIAN_ROOT/proc" || mount -t linprocfs none "$DEBIAN_ROOT/proc"
+mount | grep -q "$DEBIAN_ROOT/sys"  || mount -t linsysfs none "$DEBIAN_ROOT/sys"
+mount | grep -q "$DEBIAN_ROOT/dev"  || mount -t devfs none "$DEBIAN_ROOT/dev"
+if [ $# -eq 0 ]; then
+	exec chroot "$DEBIAN_ROOT" /bin/bash -l
+else
+	exec chroot "$DEBIAN_ROOT" "$@"
+fi

@@ -1,0 +1,8 @@
+[package]
+name = "lms-de-rust"
+version = "6.0.0"
+edition = "2021"
+description = "LMS Desktop Environment (LMS-DE) — Edicion Moderna y Ligera en Rust Puro (FreeBSD & Linux)"
+
+[dependencies]
+x11rb = { version = "0.13", features = ["allow-unsafe-code"] }

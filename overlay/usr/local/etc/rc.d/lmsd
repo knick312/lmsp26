@@ -1,0 +1,17 @@
+#!/bin/sh
+# PROVIDE: lmsd
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="lmsd"
+rcvar="lmsd_enable"
+command="/usr/local/bin/lmsd"
+command_args="--daemon &"
+pidfile="/var/run/lmsd.pid"
+
+load_rc_config $name
+: ${lmsd_enable:="YES"}
+
+run_rc_command "$1"

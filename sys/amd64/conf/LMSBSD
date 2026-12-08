@@ -1,0 +1,15 @@
+#
+# LMSBSD -- Kernel Hibrido-Monolitico de LMS-BSD OS v6.0 (amd64)
+# Nucleo BSD centralizado + Personalidades ABI nativas integradas
+#
+
+include		GENERIC
+ident		LMSBSD
+
+options 	COMPAT_LINUX32
+options 	COMPAT_LINUXKPI
+options 	LINPROCFS
+options 	LINSYSFS
+options 	NULLFS
+options 	FDESCFS
+options 	TMPFS

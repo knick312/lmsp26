@@ -1,0 +1,27 @@
+#!/bin/sh
+# lms-run-win - Personalidad Windows (.exe) para LMS-BSD
+# Uso: lms-run-win programa.exe [args...] | lms-run-win init
+set -eu
+if [ \"${1:-}\" = \"init\" ]; then
+    echo \"[*] Inicializando prefijo Wine en ~/.wine ...\"
+    wineboot --init 2>/dev/null || wine64 wineboot --init 2>/dev/null || true
+    echo \"Listo. Usa: lms-run-win programa.exe\"
+    exit 0
+fi
+if [ $# -eq 0 ]; then
+    echo \"Uso: lms-run-win programa.exe [args...]\"
+    echo \"     lms-exec programa.exe funciona igual (auto-detecta MZ/PE)\"
+    exit 1
+fi
+# Detectar Vanguard y avisar honesto
+case \"$1\" in
+    *vanguard*|*VANGUARD*|*vgk.sys*|*valorant*|*VALORANT*)
+        echo \"[!] Vanguard/Valorant requiere driver kernel Windows + TPM + SecureBoot.\"\n        echo \"    No corre en Wine ni en ningun Linux/BSD. Solo Windows real o dual-boot.\"\n        echo \"    Se intentara igual, pero Riot lo bloquea a proposito.\"\n        ;;
+esac
+if command -v wine64 >/dev/null 2>&1; then
+    exec wine64 \"$@\"
+elif command -v wine >/dev/null 2>&1; then
+    exec wine \"$@\"
+else
+    echo \"[!] Falta Wine: sudo pkg install -y wine\"\n    exit 1
+fi

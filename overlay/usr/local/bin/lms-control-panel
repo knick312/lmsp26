@@ -1,0 +1,15 @@
+#!/bin/sh
+STATUS=$(sysctl -n kern.lms.status 2>/dev/null || echo "0")
+GMS=$(sysctl -n kern.lms.gms_block 2>/dev/null || echo "0")
+LINUX=$(sysctl -n kern.lms.abi_linux 2>/dev/null || echo "0")
+APK=$(sysctl -n kern.lms.abi_apk 2>/dev/null || echo "0")
+DARWIN=$(sysctl -n kern.lms.abi_darwin 2>/dev/null || echo "0")
+KVER=$(uname -srm)
+
+MSG="LMS-BSD OS v6.0 Full — Hibrido-Monolitico + LMS-DE Propio\n\nNucleo: $KVER\n- LMS Core Status: $STATUS (ACTIVO)\n- Aislamiento GMS/Blobs: $GMS\n- Personalidad Linux/Debian: $LINUX\n- Personalidad APK Nativa: $APK\n- Personalidad Darwin/Mach-O: $DARWIN\n\nEntorno grafico 100% propio: lms-wm + lms-shell + lms-term + lms-files"
+
+if command -v zenity >/dev/null 2>&1; then
+    zenity --info --title="LMS-OS Control Center" --text="$MSG" --width=460
+else
+    printf "%b\n" "$MSG"
+fi

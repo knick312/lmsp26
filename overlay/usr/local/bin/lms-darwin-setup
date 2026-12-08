@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+if [ "$(id -u)" -ne 0 ]; then
+	echo "[!] Ejecuta como root: sudo lms-darwin-setup"
+	exit 1
+fi
+mount | grep -q "/compat/debian/proc" || mount -t linprocfs none /compat/debian/proc
+mount | grep -q "/compat/debian/sys"  || mount -t linsysfs none /compat/debian/sys
+mount | grep -q "/compat/debian/dev"  || mount -t devfs none /compat/debian/dev
+chroot /compat/debian /bin/bash -c "
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get install -y -qq cmake clang bison flex libfuse-dev libudev-dev libssl-dev libc6-dev-i386 libgl1-mesa-dev libglu1-mesa-dev libegl1-mesa-dev libfontconfig1-dev libfreetype6-dev libxml2-dev libbsd-dev git ninja-build
+[ -d /opt/darling ] || git clone --depth=1 --recursive https://github.com/darlinghq/darling.git /opt/darling
+mkdir -p /opt/darling/build && cd /opt/darling/build
+cmake .. -GNinja -DCMAKE_INSTALL_PREFIX=/usr && ninja && ninja install
+"
